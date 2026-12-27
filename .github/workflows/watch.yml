@@ -17,7 +17,8 @@ jobs:
       - if: steps.w.outputs.count != '0'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "Karlancer: ${{ steps.w.outputs.count }} new project(s)" --body-file issue.md
+        run: |
+          gh issue create --title "Karlancer - ${{ steps.w.outputs.count }} new project(s)" --body-file issue.md
       - run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
